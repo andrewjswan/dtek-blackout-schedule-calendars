@@ -1,0 +1,6 @@
+node_modules/
+source-data/
+site/
+docs/index.md
+docs/regions/
+docs/calendars/
