@@ -1,9 +1,11 @@
 # Project information
 site_name: Графіки відключень електроенергії (iCal)
-site_description: Автоматично оновлювані iCal-календарі графіків відключень електроенергії в Україні
 site_url: https://andrewjswan.github.io/dtek-blackout-schedule-calendars
-repo_url: https://github.com/andrewjswan/dtek-blackout-schedule-calendars
+site_author: Andrew J.Swan
+site_description: Автоматично оновлювані iCal-календарі графіків відключень електроенергії в Україні
+
 repo_name: andrewjswan/dtek-blackout-schedule-calendars
+repo_url: https://github.com/andrewjswan/dtek-blackout-schedule-calendars
 
 # Copyright
 copyright: Copyright &copy; Andrew J.Swan
@@ -44,6 +46,14 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  analytics:
+    provider: google
+    property: G-4S8QHJJ2B7
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/andrewjswan
 
 plugins:
   - awesome-nav
