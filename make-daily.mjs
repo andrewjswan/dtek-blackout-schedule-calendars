@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { DateTime } from "luxon";
 import createCalendar from "./create-daily-calendar.mjs";
 
 const SOURCE_DIR = "./source-data/data";
@@ -49,7 +50,10 @@ for (const regionFile of regionFiles) {
   }
 
   const regionTitle = raw.regionAffiliation || regionSlug;
-  const lastUpdated = raw.fact?.update || raw.lastUpdated || "—";
+  const scheduleUpdated = raw.fact?.update || "—";
+  const sourceChecked = raw.lastUpdated
+    ? DateTime.fromISO(raw.lastUpdated, { zone: "Europe/Kyiv" }).toFormat("dd.MM.yyyy HH:mm")
+    : "—";
   const attentionText = raw.attention?.text?.trim() || "";
   const schNames = raw.preset?.sch_names || {};
 
@@ -57,13 +61,15 @@ for (const regionFile of regionFiles) {
     slug: regionSlug,
     title: regionTitle,
     groupsCount: groupNames.length,
-    lastUpdated
+    scheduleUpdated,
+    sourceChecked
   });
 
   const regionPageLines = [
     `# ${regionTitle}`,
     "",
-    `- :material-clock-outline: **Оновлено:** \`${lastUpdated}\``,
+    `- :material-clock-edit-outline: **Графік оновлено:** \`${scheduleUpdated}\``,
+    `- :material-sync: **Перевірено джерелом:** \`${sourceChecked}\``,
     `- :material-code-json: **Дані регіону:** [JSON (GitHub)](${UPSTREAM_BLOB_BASE}/data/${regionSlug}.json) · [Raw JSON](${UPSTREAM_RAW_BASE}/data/${regionSlug}.json)`,
     `- :material-image-multiple-outline: **Усі черги на сьогодні:** [gpv-all-today.png](${UPSTREAM_RAW_BASE}/images/${regionSlug}/gpv-all-today.png)`,
     ""
@@ -147,7 +153,7 @@ for (const region of regionsMeta) {
     "",
     "    ---",
     "",
-    `    Черг: **${region.groupsCount}** · Оновлено: \`${region.lastUpdated}\``,
+    `    Черг: **${region.groupsCount}** · Оновлено: \`${region.scheduleUpdated}\` · Перевірено: \`${region.sourceChecked}\``,
     "",
     `    [:material-calendar-multiple: Календарі](regions/${region.slug}.md) · [:material-code-json: JSON](${jsonUrl}) · [:material-image: PNG](${allPngUrl})`,
     ""
