@@ -1,0 +1,59 @@
+name: Workflow / Build Calendars & Site
+
+on:
+  workflow_call:
+    inputs:
+      upload-pages:
+        description: 'Prepare and upload GitHub Pages artifact'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Build Calendars & Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v4
+
+      - name: ⬇️ Checkout outage-data-ua
+        uses: actions/checkout@v4
+        with:
+          repository: uapowerguardkit/outage-data-ua
+          ref: main
+          path: source-data
+          sparse-checkout: data
+          sparse-checkout-cone-mode: false
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 📦 Install Node dependencies
+        run: npm i
+
+      - name: 🚀 Generate calendars & docs
+        run: node make-daily.mjs
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: 📦 Install Zensical
+        run: pip install zensical
+
+      - name: 💅 Build Zensical site
+        run: zensical build -f .mkdocs.yml
+
+      - name: 🎭 Setup Pages
+        if: ${{ inputs.upload-pages }}
+        uses: actions/configure-pages@v5
+
+      - name: 🚀 Upload Pages artifact
+        if: ${{ inputs.upload-pages }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
