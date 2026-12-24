@@ -5,7 +5,7 @@
 [![GitHub release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/andrewjswan/dtek-blackout-schedule-calendars?include_prereleases)](https://github.com/andrewjswan/dtek-blackout-schedule-calendars/releases)
 [![StandWithUkraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://github.com/vshymanskyy/StandWithUkraine/blob/main/docs/README.md)
 
-Automatically updated `.ical` calendars for power outage schedules in Ukraine, built with **MkDocs Material** and powered by [uapowerguardkit/outage-data-ua](https://github.com).
+Automatically updated `.ical` calendars for power outage schedules in Ukraine, built with **MkDocs Material** and powered by [uapowerguardkit/outage-data-ua](https://github.com/uapowerguardkit/outage-data-ua).
 
 ## Usage
 
