@@ -3,6 +3,7 @@ name: Hourly / Blackout Schedule Calendars
 on:
   schedule:
     - cron: '7,37 * * * *'
+      timezone: 'Europe/Kyiv'
   workflow_dispatch:
 
 permissions:
