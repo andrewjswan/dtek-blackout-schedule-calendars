@@ -22,14 +22,14 @@ theme:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: indigo
-      accent: amber
+      accent: indigo
       toggle:
         icon: material/brightness-7
         name: Перемкнути на темну тему
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: indigo
-      accent: amber
+      accent: indigo
       toggle:
         icon: material/brightness-4
         name: Перемкнути на світлу тему
