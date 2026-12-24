@@ -9,7 +9,7 @@ repo_name: andrewjswan/dtek-blackout-schedule-calendars
 copyright: Copyright &copy; Andrew J.Swan
 
 theme:
-  name: material
+  variant: modern
   language: uk
   icon:
     repo: fontawesome/brands/github
