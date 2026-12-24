@@ -82,7 +82,7 @@ for (const regionFile of regionFiles) {
   for (const group of groupNames) {
     const rawKey = `GPV${group}`;
     const displayName = schNames[rawKey] || schNames[group] || `Черга ${group}`;
-    const pngSlug = `gpv-${group.replace(/\./g, "-")}`;
+    const pngSlug = `gpv-${group.replace(/\./g, "-")}-emergency`;
     const icalUrl = `${SITE_BASE_URL}/calendars/${regionSlug}/${group}.ical`;
     const pngUrl = `${UPSTREAM_RAW_BASE}/images/${regionSlug}/${pngSlug}.png`;
     const diffPngUrl = `${UPSTREAM_RAW_BASE}/images/${regionSlug}/${pngSlug}-diff.png`;
