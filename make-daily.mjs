@@ -7,9 +7,9 @@ const DOCS_DIR = "./docs";
 const CALENDARS_DIR = path.join(DOCS_DIR, "calendars");
 const REGIONS_DIR = path.join(DOCS_DIR, "regions");
 
-const SITE_BASE_URL = "https://github.io";
-const UPSTREAM_RAW_BASE = "https://githubusercontent.com";
-const UPSTREAM_BLOB_BASE = "https://github.com";
+const SITE_BASE_URL = "https://andrewjswan.github.io/dtek-blackout-schedule-calendars";
+const UPSTREAM_RAW_BASE = "https://githubusercontent.com/uapowerguardkit/outage-data-ua/main";
+const UPSTREAM_BLOB_BASE = "https://github.com/uapowerguardkit/outage-data-ua/blob/main";
 
 const PINNED_REGIONS = ["kyiv", "kyiv-region"];
 
@@ -120,7 +120,7 @@ const indexLines = [
   "",
   "Автоматично оновлювані календарі планових та можливих відключень електроенергії у форматі `.ical` для всіх регіонів України.",
   "",
-  "Визначити свою чергу відключень можна за допомогою сервісів у розділі [**Мапи та сервіси (SvitloBot)**](https://github.io). Детальніше про підключення календаря читайте в [інструкції](instructions.md).",
+  "Визначити свою чергу відключень можна за допомогою сервісів у розділі [**Мапи та сервіси (SvitloBot)**](https://andrewjswan.github.io/svitlobot/maps-services/). Детальніше про підключення календаря читайте в [інструкції](instructions.md).",
   "",
   "## Регіони",
   "",
