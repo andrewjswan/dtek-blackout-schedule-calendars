@@ -1,4 +1,4 @@
-name: Daily / Blackout Schedule Calendars
+name: Hourly / Blackout Schedule Calendars
 
 on:
   schedule:
