@@ -8,7 +8,7 @@ const CALENDARS_DIR = path.join(DOCS_DIR, "calendars");
 const REGIONS_DIR = path.join(DOCS_DIR, "regions");
 
 const SITE_BASE_URL = "https://andrewjswan.github.io/dtek-blackout-schedule-calendars";
-const UPSTREAM_RAW_BASE = "https://githubusercontent.com/uapowerguardkit/outage-data-ua/main";
+const UPSTREAM_RAW_BASE = "https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main";
 const UPSTREAM_BLOB_BASE = "https://github.com/uapowerguardkit/outage-data-ua/blob/main";
 
 const PINNED_REGIONS = ["kyiv", "kyiv-region"];
