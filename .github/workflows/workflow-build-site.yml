@@ -32,7 +32,7 @@ jobs:
           node-version: 20
 
       - name: 📦 Install Node dependencies
-        run: npm ci
+        run: npm i
 
       - name: 🚀 Generate calendars & docs
         run: node make-daily.mjs
