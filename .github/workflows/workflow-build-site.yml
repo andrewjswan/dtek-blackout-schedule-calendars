@@ -29,7 +29,7 @@ jobs:
       - name: 📦 Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: 📦 Install Node dependencies
         run: npm i
@@ -42,11 +42,11 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: 📦 Install MkDocs Material
-        run: pip install "mkdocs-material[imaging]"
+      - name: 📦 Install Zensical
+        run: pip install zensical
 
-      - name: 💅 Build MkDocs site
-        run: mkdocs build -f .mkdocs.yml
+      - name: 💅 Build Zensical site
+        run: zensical build -f .mkdocs.yml
 
       - name: 🎭 Setup Pages
         if: ${{ inputs.upload-pages }}
