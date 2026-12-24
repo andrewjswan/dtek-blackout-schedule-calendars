@@ -94,7 +94,9 @@ for (const regionFile of regionFiles) {
       "",
       `    [:material-calendar-plus: Підписатися (.ical)](../calendars/${regionSlug}/${group}.ical) · [:material-image: Графік (PNG)](${pngUrl}) · [:material-image-edit: Зміни (diff)](${diffPngUrl})`,
       "",
-      `    \`${icalUrl}\``,
+      "    ```text",
+      `    ${icalUrl}`,
+      "    ```",
       ""
     );
   }
@@ -114,6 +116,14 @@ regionsMeta.sort((a, b) => {
   if (indexB !== -1) return 1;
   return a.title.localeCompare(b.title, "uk");
 });
+
+const navLines = [
+  "title: Регіони",
+  "nav:",
+  ...regionsMeta.map((region) => `  - ${region.slug}.md`),
+  ""
+];
+fs.writeFileSync(path.join(REGIONS_DIR, ".nav.yml"), navLines.join("\n"));
 
 const indexLines = [
   "# Графіки відключень електроенергії (iCal)",
