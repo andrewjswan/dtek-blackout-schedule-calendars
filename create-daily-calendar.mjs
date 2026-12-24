@@ -2,7 +2,7 @@ import ICalCalendar from "ical-generator";
 import { getVtimezoneComponent } from "@touch4it/ical-timezones";
 import { DateTime } from "luxon";
 
-const TIMEZONE = "Europe/Kiev";
+const TIMEZONE = "Europe/Kyiv";
 
 const STATUS = {
   LIGHT: "LIGHT",
