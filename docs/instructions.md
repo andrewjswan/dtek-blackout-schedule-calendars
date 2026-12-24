@@ -11,19 +11,19 @@
 
 <div class="grid cards" markdown>
 
-- :material-google: __[Google Календар](https://google.com)__
+- :material-google: __[Google Календар](https://support.google.com/calendar/answer/37118?hl=uk)__
 
     ---
 
     Відкрийте вебверсію Google Календаря → **Інші календарі (`+`)** → **За URL-адресою** → вставте посилання на `.ical`.
 
-- :material-microsoft-outlook: __[Microsoft Outlook](https://microsoft.com)__
+- :material-microsoft-outlook: __[Microsoft Outlook](https://support.microsoft.com/uk-ua/office/%D1%96%D0%BC%D0%BF%D0%BE%D1%80%D1%82-%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%96%D0%B2-%D0%B4%D0%BE-outlook-8e8364e1-400e-4c0f-a573-fe76b5a2d379)__
 
     ---
 
     Відкрийте календар Outlook → **Додати календар** → **З Інтернету** → вставте посилання на `.ical` та підтвердьте підписку.
 
-- :material-apple: __[Apple Календар (iOS / macOS)](https://apple.com)__
+- :material-apple: __[Apple Календар (iOS / macOS)](https://support.apple.com/uk-ua/guide/iphone/iph3d1110d4/16.0/ios/16.0)__
 
     ---
 
