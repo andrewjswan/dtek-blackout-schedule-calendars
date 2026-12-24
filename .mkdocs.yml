@@ -11,6 +11,7 @@ copyright: Copyright &copy; Andrew J.Swan
 theme:
   variant: modern
   language: uk
+  favicon: img/favicon.png
   icon:
     repo: fontawesome/brands/github
     logo: material/calendar-clock
