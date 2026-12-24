@@ -1,0 +1,56 @@
+# Project information
+site_name: Графіки відключень електроенергії (iCal)
+site_description: Автоматично оновлювані iCal-календарі графіків відключень електроенергії в Україні
+site_url: https://andrewjswan.github.io/dtek-blackout-schedule-calendars
+repo_url: https://github.com/andrewjswan/dtek-blackout-schedule-calendars
+repo_name: andrewjswan/dtek-blackout-schedule-calendars
+
+# Copyright
+copyright: Copyright &copy; Andrew J.Swan
+
+theme:
+  name: material
+  language: uk
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/calendar-clock
+  features:
+    - navigation.instant
+    - navigation.top
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Перемкнути на темну тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Перемкнути на світлу тему
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search:
+      lang:
+        - uk
+        - en
+  - social:
+      cards_layout: default/variant
+      cards_layout_options:
+        background_image: docs/img/back.png
+        background_color: transparent
