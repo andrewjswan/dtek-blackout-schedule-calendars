@@ -29,3 +29,59 @@ jobs:
     uses: ./.github/workflows/workflow-build-site.yml
     with:
       upload-pages: true
+
+  cleanup:
+    name: GitHub Pages / Delete deployment
+    runs-on: ubuntu-latest
+    permissions: write-all
+    needs:
+      - build
+    steps:
+      - name: 🧹 Delete deployment
+        uses: strumwolf/delete-deployment-environment@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          environment: calendars
+          onlyRemoveDeployments: true
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs:
+      - cleanup
+    runs-on: ubuntu-latest
+    environment:
+      name: calendars
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 💅 Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: 🧹 Delete Artifacts / Github Pages
+        uses: geekyeggo/delete-artifact@v6
+        with:
+          name: github-pages
+          failOnError: false
+
+  release:
+    name: Calendars / Release
+    runs-on: ubuntu-latest
+    needs:
+      - deploy
+    permissions:
+      contents: write
+    steps:
+      - name: 📅 Get Release Version
+        id: version
+        run: echo "version=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+
+      - name: 🏷️ Get Release Tag
+        id: tag
+        run: echo "tag=$(date +'%Y%m%d')" >> $GITHUB_OUTPUT
+
+      - name: 🚀 Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Blackout Schedule Calendars - ${{ steps.version.outputs.version }}
+          tag_name: v${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
