@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: ⬇️ Checkout outage-data-ua
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: uapowerguardkit/outage-data-ua
           ref: main
